@@ -1,0 +1,8 @@
+spotless {
+    format 'gradle', {
+        target fileTree(dir: project.projectDir, includes: ['*.gradle', 'spotless/*.gradle'], excludes: SPOTLESS_EXCLUDED_DIR_PATTERNS)
+        leadingTabsToSpaces(4)
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}

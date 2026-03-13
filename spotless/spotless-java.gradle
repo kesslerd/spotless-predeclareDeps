@@ -1,0 +1,8 @@
+spotless {
+    java {
+        removeUnusedImports()
+        target fileTree(dir: project.projectDir,
+                includes: ['src/**/*.java'],
+                excludes: SPOTLESS_EXCLUDED_DIR_PATTERNS)
+    }
+}

@@ -1,0 +1,16 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    versionCatalogs {
+        buildLibs {
+            from(files("./gradle/buildLibs.versions.toml"))
+        }
+    }
+}
+
+rootProject.name = 'spotless-issue'
+include 'cmd', 'service'

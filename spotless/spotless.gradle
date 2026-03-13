@@ -1,0 +1,32 @@
+apply plugin: 'com.diffplug.spotless'
+
+ext {
+    SPOTLESS_EXCLUDED_DIR_PATTERNS = [
+            'build/**',
+            'src/main/generated/**',
+            'src/test/generated_tests/**']
+}
+
+spotless {
+    encoding = 'UTF-8'
+    lineEndings  = 'UNIX'
+}
+
+// https://github.com/diffplug/spotless/tree/main/plugin-gradle#dependency-resolution-modes
+if (project == rootProject) {
+    spotless {
+        predeclareDeps()
+    }
+    spotlessPredeclare {
+        java {
+            eclipse() // used directly
+            removeUnusedImports() // used directly
+        }
+    }
+}
+
+if (project.plugins.hasPlugin('org.gradle.java')) {
+    apply from: "$rootDir/spotless/spotless-java.gradle"
+}
+
+apply from: "$rootDir/spotless/spotless-gradle.gradle"

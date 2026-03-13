@@ -1,0 +1,11 @@
+plugins {
+    id 'application'
+}
+
+dependencies {
+    implementation project(':service')
+}
+
+application {
+    mainClass = 'com.example.cmd.Main'
+}

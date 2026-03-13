@@ -1,0 +1,30 @@
+apply from: "$rootDir/spotless/spotless.gradle"
+
+
+
+subprojects {
+    apply plugin: 'java'
+
+    group = 'com.example'
+    version = '1.0.0'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+}
+
+
+buildscript {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+
+    dependencies {
+        dependencies {
+            classpath buildLibs.spotlessPlugin
+        }
+    }
+}

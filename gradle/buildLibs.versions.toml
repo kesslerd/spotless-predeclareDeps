@@ -1,0 +1,8 @@
+[versions]
+spotlessLib = "4.4.0"
+spotlessPlugin = "8.3.0"
+
+[libraries]
+spotlessLib = { group = "com.diffplug.spotless", name = "spotless-lib", version.ref = "spotlessLib" }
+spotlessLibExtra = { group = "com.diffplug.spotless", name = "spotless-lib-extra", version.ref = "spotlessLib" }
+spotlessPlugin = { group = "com.diffplug.spotless", name = "spotless-plugin-gradle", version.ref = "spotlessPlugin" }
